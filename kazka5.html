@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Казка 5 · Три сходинки Кота-капітана — Школа мислення «Золотий Сувій»</title>
+  <style>
+    :root {
+      --emerald: #1E4D3B;
+      --emerald-dark: #133528;
+      --bronze: #9E6B1E;
+      --gold: #C99A4B;
+      --gold-soft: #F5E8C8;
+      --parchment: #FDF8EC;
+      --mint: #F2F7F4;
+      --blue-soft: #EDF4F9;
+      --blue-border: #3B6E8C;
+      --white: #FFFFFF;
+      --ink: #1F2622;
+      --muted: #56635C;
+      --ok-bg: #E7F5ED; --ok-border: #2C7A4E; --ok-text: #164C2E;
+      --warn-bg: #FEF6E3; --warn-border: #C99A4B; --warn-text: #7A4E10;
+      --soft-err-bg: #FCEEEE; --soft-err-border: #C45B5B; --soft-err-text: #7C2424;
+      --radius: 15px;
+      --shadow: 0 6px 20px rgba(30, 77, 59, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Georgia, "Times New Roman", serif;
+      background: var(--parchment); color: var(--ink); line-height: 1.65;
+    }
+    .topbar {
+      background: var(--emerald-dark); color: var(--parchment);
+      padding: 10px 14px; border-bottom: 2px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .top-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .top-btn {
+      font-family: Georgia, serif; font-size: 0.82rem; font-weight: 700;
+      color: #F4D89B; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,154,75,0.55); border-radius: 9px;
+      padding: 6px 11px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .top-btn:hover { background: rgba(201,154,75,0.22); }
+    .top-btn.active { background: var(--gold); color: var(--emerald-dark); border-color: var(--gold); }
+
+    .hero {
+      background: linear-gradient(135deg, #173F30 0%, var(--emerald) 65%, #27624B 100%);
+      color: var(--parchment); padding: 24px 16px 20px; text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-tag {
+      display: inline-block; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #F4D89B; border: 1px solid rgba(201,154,75,0.55);
+      padding: 3px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.38rem, 3.6vw, 1.92rem); color: #FFFDF7; }
+    .hero p { margin: 0 auto; max-width: 740px; font-size: 0.94rem; color: #DCECE4; }
+
+    .container { max-width: 880px; margin: 18px auto 52px; padding: 0 14px; }
+
+    .diary-banner {
+      display: none; background: var(--blue-soft); border: 1.5px solid var(--blue-border);
+      border-radius: 12px; padding: 12px 15px; margin-bottom: 16px; font-size: 0.89rem; color: #1E445A;
+    }
+    .diary-banner.show { display: block; }
+
+    .layer-nav {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px;
+    }
+    .layer-btn {
+      font-family: Georgia, serif; padding: 10px 8px; border-radius: 12px;
+      border: 1.5px solid var(--gold); background: var(--white); color: var(--emerald);
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: center; transition: all 0.16s;
+    }
+    .layer-btn small { display: block; font-weight: 400; font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .layer-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .layer-btn.active small { color: #D7EAE0; }
+
+    .layer { display: none; animation: fadeIn 0.25s ease; }
+    .layer.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card.warm { background: #FFFBF0; }
+    .card.mint { background: var(--mint); }
+    .card h2 { margin: 0 0 8px; color: var(--emerald); font-size: 1.24rem; }
+    .card h3 { margin: 0 0 8px; color: var(--emerald); font-size: 1.05rem; }
+
+    .pill {
+      display: inline-block; background: var(--mint); color: var(--emerald);
+      border: 1px solid var(--gold); border-radius: 999px; padding: 3px 11px;
+      font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .pill.bronze { background: var(--warn-bg); color: var(--bronze); }
+
+    .owl-box {
+      background: var(--parchment); border-left: 4px solid var(--gold);
+      padding: 13px 16px; border-radius: 0 11px 11px 0; margin: 12px 0; font-size: 0.95rem;
+    }
+    .family-box {
+      display: none; background: var(--blue-soft); border: 2px dashed var(--blue-border);
+      border-radius: 12px; padding: 14px 16px; margin: 14px 0; color: #1B3D52;
+    }
+    body.family-mode .family-box { display: block; animation: fadeIn 0.25s ease; }
+
+    .choice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .choice-btn {
+      font-family: Georgia, serif; text-align: left; padding: 12px 14px; border-radius: 11px;
+      border: 1.5px solid #D4C198; background: var(--parchment); color: var(--ink);
+      font-size: 0.92rem; cursor: pointer; transition: all 0.16s ease;
+    }
+    .choice-btn:hover { border-color: var(--emerald); background: var(--mint); transform: translateY(-1px); }
+    .choice-btn.picked { border-color: var(--emerald); background: var(--ok-bg); color: var(--ok-text); font-weight: 700; }
+    .choice-btn.picked-warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); font-weight: 700; }
+    .choice-btn.picked-soft { border-color: var(--soft-err-border); background: var(--soft-err-bg); color: var(--soft-err-text); font-weight: 700; }
+
+    .btn {
+      font-family: Georgia, serif; display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--gold);
+      background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--emerald-dark); }
+    .btn.bronze { background: var(--bronze); color: var(--white); }
+    .btn.outline { background: var(--parchment); color: var(--emerald); }
+    .btn.sm { padding: 7px 12px; font-size: 0.83rem; }
+
+    .result-box {
+      display: none; margin-top: 13px; padding: 14px 16px; border-radius: 11px; font-size: 0.93rem;
+    }
+    .result-box.show { display: block; animation: fadeIn 0.22s ease; }
+    .result-box.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
+    .result-box.warn { background: var(--warn-bg); color: var(--warn-text); border: 1.5px solid var(--warn-border); }
+    .result-box.soft { background: var(--soft-err-bg); color: var(--soft-err-text); border: 1.5px solid var(--soft-err-border); }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+    .field label { font-size: 0.86rem; font-weight: 700; color: var(--emerald); }
+    .field input, .field textarea, .field select {
+      font-family: Georgia, serif; padding: 9px 11px; border: 1.5px solid #CBB88F;
+      border-radius: 9px; background: var(--parchment); font-size: 0.92rem; color: var(--ink);
+    }
+
+    .pager {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 22px; padding-top: 14px; border-top: 1.5px solid #E2D5B7;
+    }
+    footer {
+      text-align: center; padding: 18px 14px 32px; font-size: 0.82rem; color: var(--muted);
+      max-width: 880px; margin: 0 auto;
+    }
+
+    /* SPECIAL WIDGETS */
+    .witness-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .witness-card {
+      background: #FFFDF6; border: 1.5px solid var(--gold); border-radius: 12px; padding: 14px;
+    }
+    .witness-card strong { display: block; color: var(--emerald); margin-bottom: 6px; }
+    .scale-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 11px; padding: 11px 13px; margin-bottom: 10px;
+    }
+    .room-row {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; align-items: center;
+      background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 10px; padding: 10px 12px; margin-bottom: 9px;
+    }
+    .timeline-card {
+      background: #FFFDF6; border: 2px double var(--gold); border-radius: 12px; padding: 16px; margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .layer-nav { grid-template-columns: 1fr; }
+      .room-row { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-group">
+      <a class="top-btn" href="index.html">⚓ Том 2</a>
+      <span style="font-size:0.82rem; color:#DCECE4;">Казка 5 із 7</span>
+    </div>
+    <div class="top-group">
+      <button id="speakBtn" class="top-btn" onclick="toggleSpeak()">🔊 Голос Сови Аглаї</button>
+      <button id="familyToggleBtn" class="top-btn" onclick="toggleFamilyMode()">👨‍👩‍👧‍👦 Сімейна рада</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-tag">Том 2 · Книга 2 (6–10 років) · Школа мислення: Пастка чи щит?</div>
+    <h1>Казка 5. Три сходинки Кота-капітана</h1>
+    <p>Сходинки віку, авторське право, спокій і тонка межа між щитом та пасткою</p>
+  </header>
+
+  <main class="container">
+    <div id="diaryBanner" class="diary-banner"></div>
+
+    <nav class="layer-nav" aria-label="Три шари тренажера">
+      <button class="layer-btn active" onclick="openLayer(1, this)">Шар 1 · Розминка<small>30 секунд · уважність</small></button>
+      <button class="layer-btn" onclick="openLayer(2, this)">Шар 2 · Пастка чи щит?<small>2–3 хв · школа мислення</small></button>
+      <button class="layer-btn" onclick="openLayer(3, this)">Шар 3 · Дзеркало й Життя<small>1 хв · характер і сім’я</small></button>
+    </nav>
+
+    <section id="layer1" class="layer active">
+<div class="card warm">
+  <span class="pill">Шар 1 · Розминка (30 секунд)</span>
+  <h2>Що врятувало два скляні ліхтарі на причалі?</h2>
+  <p>У казці Тимко розлютився на Ворону за вкрадений малюнок сестри й ледь не розбив ліктем два чужі ліхтарі. Чому Софійка зупинила його на три вдихи?</p>
+  <div class="choice-grid">
+    <button class="choice-btn" onclick="k5W('calm', this)">🌟 Бо в гніві навіть той, хто правий, може наробити шкоди чужим речам — і тоді вже сам муситиме її відшкодовувати</button>
+    <button class="choice-btn" onclick="k5W('fear', this)">⚖️ Бо треба просто боятися Ворони й нічого їй не казати</button>
+  </div>
+  <div id="k5Wfb" class="result-box"></div>
+</div>
+
+      <div style="text-align:right; margin-top:12px;">
+        <button class="btn bronze" onclick="openLayer(2)">Перейти до Шару 2: Пастка чи щит? →</button>
+      </div>
+    </section>
+
+    <section id="layer2" class="layer">
+<div class="card warm">
+  <span class="pill bronze">Механіка 4 · «Пастка чи щит?» (Амбівалентність інструменту)</span>
+  <h2>Один інструмент — двоє різних рук!</h2>
+  <div class="owl-box">
+    <strong>Мудра Сова Аглая каже:</strong> «Одні й ті самі знання, чернетки чи мовчання можуть захищати чесність — або ранити іншого. Розклади <strong>6 ситуацій</strong> на дві шальки терезів: де це <strong>🛡️ Щит</strong>, а де — <strong>🪤 Пастка</strong>!» (перевірено: <strong id="k5Cnt">0</strong> / 6)
+  </div>
+
+  <div id="k5Scales">
+    <div class="scale-row">
+      <span>1. Софійка зберігає чернетки й дати своїх малюнків, щоб довести авторство.</span>
+      <div style="display:flex; gap:6px;"><button class="btn sm" onclick="k5Pick(1,'shield',this)">🛡️ Щит</button><button class="btn sm outline" onclick="k5Pick(1,'trap',this)">🪤 Пастка</button></div>
+    </div>
+    <div class="scale-row">
+      <span>2. Знайомий вимагає в іншого художника «покажи чернетки просто зараз, інакше скажу всім, що ти вкрав!», хоча сам не має жодних доказів.</span>
+      <div style="display:flex; gap:6px;"><button class="btn sm" onclick="k5Pick(2,'shield',this)">🛡️ Щит</button><button class="btn sm outline" onclick="k5Pick(2,'trap',this)">🪤 Пастка</button></div>
+    </div>
+    <div class="scale-row">
+      <span>3. Тимко робить три повільні вдихи й мовчить 10 секунд, щоб заспокоїтися перед відповіддю.</span>
+      <div style="display:flex; gap:6px;"><button class="btn sm" onclick="k5Pick(3,'shield',this)">🛡️ Щит</button><button class="btn sm outline" onclick="k5Pick(3,'trap',this)">🪤 Пастка</button></div>
+    </div>
+    <div class="scale-row">
+      <span>4. Тимко демонстративно мовчить три дні й ігнорує друга, щоб помститися й змусити його почуватися винним.</span>
+      <div style="display:flex; gap:6px;"><button class="btn sm" onclick="k5Pick(4,'shield',this)">🛡️ Щит</button><button class="btn sm outline" onclick="k5Pick(4,'trap',this)">🪤 Пастка</button></div>
+    </div>
+    <div class="scale-row">
+      <span>5. Ведмідь Потап тримає касу спілки окремо від своєї особистої кишені, щоб усе було прозоро.</span>
+      <div style="display:flex; gap:6px;"><button class="btn sm" onclick="k5Pick(5,'shield',this)">🛡️ Щит</button><button class="btn sm outline" onclick="k5Pick(5,'trap',this)">🪤 Пастка</button></div>
+    </div>
+    <div class="scale-row">
+      <span>6. Хитрун ховається за назвою «спілки», щоб не віддавати чесний борг майстру, якому сам пообіцяв оплату.</span>
+      <div style="display:flex; gap:6px;"><button class="btn sm" onclick="k5Pick(6,'shield',this)">🛡️ Щит</button><button class="btn sm outline" onclick="k5Pick(6,'trap',this)">🪤 Пастка</button></div>
+    </div>
+  </div>
+  <div id="k5Sfb" class="result-box"></div>
+</div>
+
+      <div style="text-align:right; margin-top:12px;">
+        <button class="btn bronze" onclick="openLayer(3)">Перейти до Шару 3: Дзеркало →</button>
+      </div>
+    </section>
+
+    <section id="layer3" class="layer">
+<div class="card mint">
+  <span class="pill">Шар 3 · Головний висновок (місток до 10–13 років)</span>
+  <h2>Різниця не в правилі — а в тому, хто його тримає</h2>
+  <div class="owl-box">
+    <strong>Запам’ятай цю фразу на виріст:</strong> «Той самий інструмент стає щитом у чесних руках і пасткою — в нечесних. Різниця не в правилі, а в тому, хто його тримає».
+  </div>
+  <div class="family-box">
+    <strong>👨‍👩‍👧‍👦 Сімейна рада:</strong><br>
+    Подумайте разом: які ще речі в житті (телефон, гучний голос, знання правил, пароль) можуть бути і щитом, і пасткою? Як вчасно відчути, що ти сам(а) перетинаєш межу й починаєш тиснути на слабшого?
+  </div>
+</div>
+</section>
+
+    <div class="pager">
+      <a class="btn sm outline" href="kazka4.html">← Казка 4</a>
+      <a class="btn sm outline" href="index.html">Усі казки й інструменти</a>
+      <a class="btn sm bronze" href="kazka6.html">Казка 6 →</a>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ, 2026</strong><br>
+    Тренажер є бонусом до друкованої книги і зберігає твої вибори лише в цьому браузері.
+  </footer>
+
+  <script>
+    const KAZKA_ID = "kazka5";
+    
+    const STORAGE_KEY = "zs_tom2_diary_" + KAZKA_ID;
+
+    function openLayer(num, btn) {
+      stopSpeak();
+      document.querySelectorAll(".layer").forEach(l => l.classList.remove("active"));
+      document.querySelectorAll(".layer-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("layer" + num).classList.add("active");
+      if (btn) btn.classList.add("active");
+      else {
+        const btns = document.querySelectorAll(".layer-btn");
+        if (btns[num - 1]) btns[num - 1].classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showRes(id, cls, html) {
+      const el = document.getElementById(id);
+      el.className = "result-box show " + cls;
+      el.innerHTML = html;
+    }
+
+    // FAMILY COUNCIL MODE
+    function toggleFamilyMode() {
+      const on = document.body.classList.toggle("family-mode");
+      const btn = document.getElementById("familyToggleBtn");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "👨‍👩‍👧‍👦 Сімейна рада: УВІМКНЕНО" : "👨‍👩‍👧‍👦 Сімейна рада";
+    }
+
+    // VOICE OF OWL AHLAYA (Web Speech API uk-UA)
+    let speaking = false;
+    function toggleSpeak() {
+      if (!("speechSynthesis" in window)) {
+        alert("У цьому браузері озвучення вимкнено — попросіть дорослого прочитати запитання вголос!");
+        return;
+      }
+      if (speaking) { stopSpeak(); return; }
+      const active = document.querySelector(".layer.active");
+      if (!active) return;
+      const clone = active.cloneNode(true);
+      clone.querySelectorAll("button, input, select, textarea").forEach(el => el.remove());
+      const text = clone.textContent.replace(/\s+/g, " ").trim();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = "uk-UA";
+      utt.rate = 0.94;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const ukVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("uk"));
+      if (ukVoice) utt.voice = ukVoice;
+      utt.onend = () => setSpeakUI(false);
+      utt.onerror = () => setSpeakUI(false);
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utt);
+      setSpeakUI(true);
+    }
+    function stopSpeak() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      setSpeakUI(false);
+    }
+    function setSpeakUI(on) {
+      speaking = on;
+      const b = document.getElementById("speakBtn");
+      if (!b) return;
+      b.classList.toggle("active", on);
+      b.textContent = on ? "⏹️ Зупинити Сову" : "🔊 Голос Сови Аглаї";
+    }
+
+    // DECISION DIARY (localStorage — return a week later!)
+    function saveDiary(label, note) {
+      const entry = {
+        date: new Date().toLocaleDateString("uk-UA", { day: "2-digit", month: "long", year: "numeric" }),
+        label: label,
+        note: note || ""
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entry)); } catch (e) {}
+      renderDiaryBanner();
+    }
+    function renderDiaryBanner() {
+      const box = document.getElementById("diaryBanner");
+      if (!box) return;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d || !d.label) return;
+        box.classList.add("show");
+        box.innerHTML = `<strong>📖 Твій запис у Щоденнику рішень (${d.date}):</strong> ти обрав(ла) «${d.label}»` +
+          (d.note ? ` · <em>«${d.note}»</em>` : "") +
+          `. Повернися сюди за тиждень — цікаво, чи обереш ти те саме?`;
+      } catch (e) {}
+    }
+    renderDiaryBanner();
+
+    
+    function k5W(ans, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("picked","picked-warn"));
+      if (ans === "calm") {
+        btn.classList.add("picked");
+        showRes("k5Wfb", "ok", "<strong>🌟 Точно!</strong> Спокій не робить тебе слабким — він робить твій захист чистим і без зайвих втрат.");
+      } else {
+        btn.classList.add("picked-warn");
+        showRes("k5Wfb", "warn", "<strong>⚖️ Зовсім ні!</strong> Після трьох вдихів Софійка дуже твердо поставила Ворону на місце — але без жодної розбитої речі.");
+      }
+    }
+    const k5Ans = { 1: "shield", 2: "trap", 3: "shield", 4: "trap", 5: "shield", 6: "trap" };
+    const k5Done = new Set();
+    function k5Pick(idx, choice, btn) {
+      const row = btn.closest(".scale-row");
+      const ok = k5Ans[idx] === choice;
+      if (ok) {
+        row.style.background = "#E7F5ED";
+        row.style.borderColor = "#2C7A4E";
+        k5Done.add(idx);
+        document.getElementById("k5Cnt").textContent = k5Done.size;
+        if (k5Done.size === 6) {
+          saveDiary("Пастка чи Щит: розрізнив(ла) усі 6 пар у чесних і нечесних руках");
+          showRes("k5Sfb", "ok", "<strong>🌟 Усі 6 ситуацій розкладено!</strong> Бачиш, як легко один і той самий інструмент (чернетки, мовчання, каса спілки) змінює знак залежно від наміру? Саме це ти перевіриш у старшій книзі «Вартові чесних слів»!");
+        } else {
+          showRes("k5Sfb", "ok", `<strong>🌟 Влучно!</strong> Ти побачив(ла) намір за дією (${k5Done.size} із 6).`);
+        }
+      } else {
+        row.style.background = "#FEF6E3";
+        showRes("k5Sfb", "warn", "<strong>⚖️ Придивися до мотиву:</strong> тут ця дія захищає чесну працю чи намагається нашкодити або залякати іншого? Спробуй іншу шальку!");
+      }
+    }
+
+  </script>
+</body>
+</html>
