@@ -573,6 +573,44 @@
       .meters { grid-template-columns: repeat(2, 1fr); }
       .card { padding: 16px; }
     }
+
+    /* SOS QUICK ENTRY & MODAL */
+    .sos-btn {
+      font-family: Georgia, serif; font-weight: 700; font-size: 0.82rem;
+      background: #C53030; color: #FFF; border: 1.5px solid #F5B7B1;
+      border-radius: 9px; padding: 6px 12px; cursor: pointer;
+    }
+    .sos-btn:hover { background: #9B2222; }
+    .sos-banner {
+      background: #FFF0F0; border: 2px solid #C53030; border-radius: var(--radius);
+      padding: 15px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .sos-modal-bg {
+      position: fixed; inset: 0; background: rgba(18, 28, 24, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 120;
+    }
+    .sos-modal-bg.open { display: flex; }
+    .sos-modal {
+      background: var(--white); border: 2.5px solid #C53030; border-radius: 16px;
+      max-width: 600px; width: 100%; padding: 20px 22px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.32);
+    }
+    .sos-steps { display: grid; gap: 10px; margin: 12px 0; }
+    .sos-step {
+      background: var(--parchment); border-left: 4px solid #C53030;
+      padding: 10px 13px; border-radius: 0 10px 10px 0; font-size: 0.92rem;
+    }
+
+    /* PRINT / PDF CLEAN SHEET */
+    #printSheet { display: none; }
+    @media print {
+      body > *:not(#printSheet) { display: none !important; }
+      #printSheet {
+        display: block !important; font-family: Georgia, serif; color: #111;
+        padding: 16mm; line-height: 1.6; white-space: pre-wrap; font-size: 12pt;
+      }
+    }
   </style>
 </head>
 <body>
@@ -604,7 +642,7 @@
           <div class="meter-bar"><div id="mHandsBar" class="meter-fill high" style="width:80%"></div></div>
         </div>
       </div>
-      <button class="reset-mini" onclick="resetBalance()">Скинути баланс</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="sos-btn" onclick="openSOS()">🚨 SOS: Уже клікнув</button><button class="reset-mini" onclick="resetBalance()">Скинути баланс</button></div>
     </div>
   </div>
 
@@ -622,6 +660,13 @@
     <!-- SECTION 0: HUB -->
     <!-- ================================================================== -->
     <section id="hub" class="section active">
+      <div class="sos-banner">
+        <div style="flex:1; min-width:220px;">
+          <strong style="color:#861C1C; font-size:1rem;">🚨 Сталася халепа: я вже клікнув / підписав / перевів гроші!</strong>
+          <div style="font-size:0.87rem; color:#5B2222;">Без паніки й без довгих текстів — відкрий 3 короткі кроки зупинки втрат за 60 секунд.</div>
+        </div>
+        <button class="sos-btn" style="padding:10px 16px; font-size:0.9rem;" onclick="openSOS()">Відкрити SOS-протокол →</button>
+      </div>
       <div class="card warm">
         <span class="pill dark">Як це працює</span>
         <h2>Чому тут немає шкільних оцінок?</h2>
@@ -692,7 +737,7 @@
             </div>
             <div style="flex:1; min-width:200px;">
               <p id="breathStatus" style="margin-top:0;"><strong>Стан води:</strong> каламутна (0 із 3 вдихів).</p>
-              <button id="breathBtn" class="btn" onclick="doBreath()">🌬️ Зробити спокійний вдих (1/3)</button>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;"><button id="breathBtn" class="btn" onclick="doBreath()">🌬️ Зробити спокійний вдих (1/3)</button><button id="voiceBreathBtn" class="btn outline sm" onclick="guideVoiceBreath()">🔊 Подихай із Совою Аглаєю (15 сек)</button></div>
             </div>
           </div>
           <div id="l1Step1Fb" class="feedback"></div>
@@ -939,7 +984,7 @@
           </div>
           <div id="scPreview" class="preview-box"></div>
           <div style="margin-top:10px;">
-            <button class="btn sm" onclick="copyElText('scPreview', 'scCopyFb')">📋 Скопіювати мій Протокол для розмови з батьками</button>
+            <button class="btn sm" onclick="copyElText('scPreview', 'scCopyFb')">📋 Скопіювати Протокол</button> <button class="btn sm bronze" onclick="printDoc('scPreview', 'ПРОТОКОЛ РІШЕННЯ · ЗОЛОТИЙ СУВІЙ')">🖨️ Зберегти як PDF / Друк</button>
             <span id="scCopyFb" style="font-size:0.84rem; color:var(--ok-text); margin-left:8px;"></span>
           </div>
         </div>
@@ -1120,7 +1165,7 @@
           </div>
           <div id="shieldsPreview" class="preview-box"></div>
           <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-            <button class="btn sm" onclick="copyElText('shieldsPreview', 'shCopyFb')">📋 Скопіювати готовий текст</button>
+            <button class="btn sm" onclick="copyElText('shieldsPreview', 'shCopyFb')">📋 Скопіювати текст</button> <button class="btn sm bronze" onclick="printDoc('shieldsPreview', 'ПИСЬМОВА ВИМОГА (ЧОТИРИ ЩИТИ)')">🖨️ Зберегти як PDF / у Конверт фактів</button>
             <span id="shCopyFb" style="font-size:0.84rem; color:var(--ok-text);"></span>
           </div>
           <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">Порада: подавайте у 2 примірниках (зі штампом про прийняття на вашому), цінним листом із описом вкладення або підписуйте власним КЕП. За споживчими позовами позивач звільняється від судового збору (ч. 3 ст. 22 ЗУ № 1023-XII).</p>
@@ -1833,6 +1878,117 @@ ${f4}
     document.getElementById("d_printed").value = dPr;
     document.getElementById("d_received").value = dRc;
     calcOrderTimer();
+  </script>
+
+  <!-- SOS PANIC-FREE 3-STEP MODAL -->
+  <div id="sosModalBg" class="sos-modal-bg" onclick="if(event.target===this) closeSOS()">
+    <div class="sos-modal">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div>
+          <span class="pill" style="background:#FDECEC; color:#861C1C; border-color:#C53030;">🚨 SOS-протокол · Перші 60 секунд</span>
+          <h2 style="margin:4px 0 6px; color:#861C1C;">Зупиняємо втрати без паніки</h2>
+        </div>
+        <button class="btn sm outline" onclick="closeSOS()">✕ Закрити</button>
+      </div>
+      <div class="sub-tabs" style="margin:10px 0;">
+        <button class="sub-btn active" onclick="setSosKind('sub', this)">📱 Підписка / списання</button>
+        <button class="sub-btn" onclick="setSosKind('card', this)">💳 Картка / КЕП</button>
+        <button class="sub-btn" onclick="setSosKind('order', this)">✉️ Конверт із суду</button>
+        <button class="sub-btn" onclick="setSosKind('cyber', this)">🛡️ Погрози в чаті</button>
+      </div>
+      <div id="sosStepsBox" class="sos-steps"></div>
+      <div class="quote-box" style="margin-bottom:10px;">
+        <strong>📞 Готова фраза дорослому (знімає сором):</strong><br>
+        <span id="sosCallTxt">«Я підписав(ла) те, чого не дочитав(ла) (або вже перевів кошти). Мені не потрібна зараз лекція — мені потрібні 20 хвилин твоєї допомоги, щоб зупинити втрати».</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="btn sm" onclick="copyElText('sosCallTxt', 'sosCopyFb')">📋 Скопіювати фразу для дзвінка</button>
+        <span id="sosCopyFb" style="font-size:0.83rem; color:var(--ok-text);"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLEAN PRINT / PDF TARGET -->
+  <div id="printSheet"></div>
+
+  <script>
+    // SOS MODAL LOGIC
+    const SOS_MAP = {
+      sub: [
+        "<strong>Крок 1 (30 сек):</strong> Відкрий банківський додаток і вимкни автосписання / зменш інтернет-ліміт до 0 грн.",
+        "<strong>Крок 2 (2 хв):</strong> Зроби повний скриншот із датою та URL (і 15-сек. запис екрана), що повна ціна була прихована ДО кліку.",
+        "<strong>Крок 3:</strong> Надішли письмову вимогу повернення; якщо списали карткою Visa/Mastercard без згоди — подай у свій банк на <strong>chargeback</strong> (до 120 днів; не працює для P2P)."
+      ],
+      card: [
+        "<strong>Крок 1 (30 сек — НЕГАЙНО!):</strong> Заблокуй картку в додатку банку та відклич КЕП у надавача.",
+        "<strong>Крок 2 (2 хв):</strong> Зателефонуй на офіційну гарячу лінію банку (номер на звороті картки) і зафіксуй підозру на шахрайство.",
+        "<strong>Крок 3:</strong> Одразу скажи батькам фразою нижче і зафіксуй звернення на <strong>cyberpolice.gov.ua</strong> або 102 — швидкість рятує від чужих боргів (ст. 1212 ЦКУ, ст. 209 ККУ)."
+      ],
+      order: [
+        "<strong>Крок 1:</strong> НЕ викидай поштовий конверт і НЕ скидай гроші «зі страху»! Сфотографуй штемпель дати вручення.",
+        "<strong>Крок 2:</strong> Відрахуй 15 календарних днів від дати на штемпелі (перевір у «Таймері» в Інструментах).",
+        "<strong>Крок 3:</strong> Разом із дорослими подай коротку заяву про скасування із фіксацією «спору про право» (ст. 165, 170 ЦПК). Якщо вже списали — заява про поворот виконання (ст. 444 ЦПК, 1 рік)."
+      ],
+      cyber: [
+        "<strong>Крок 1:</strong> НЕ відповідай агресору — жодного слова у відповідь, бо реакція його підживлює.",
+        "<strong>Крок 2:</strong> Зроби повні скриншоти повідомлень із датами, часом, нікнеймом і запис екрана (збережи оригінали).",
+        "<strong>Крок 3:</strong> Заблокуй контакт, поскаржся платформі, розкажи батькам і при погрозах зверніться на <strong>cyberpolice.gov.ua</strong> або 102."
+      ]
+    };
+    function openSOS() {
+      setSosKind("sub", document.querySelector("#sosModalBg .sub-btn"));
+      document.getElementById("sosModalBg").classList.add("open");
+    }
+    function closeSOS() {
+      document.getElementById("sosModalBg").classList.remove("open");
+    }
+    function setSosKind(k, btn) {
+      if (btn) {
+        document.querySelectorAll("#sosModalBg .sub-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      document.getElementById("sosStepsBox").innerHTML = SOS_MAP[k].map(s => `<div class="sos-step">${s}</div>`).join("");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSOS(); });
+
+    // PDF / PRINT CLEAN EXPORT
+    function printDoc(srcId, headerTitle) {
+      const content = document.getElementById(srcId).textContent;
+      const sheet = document.getElementById("printSheet");
+      sheet.textContent = headerTitle + "\n" + "═".repeat(54) + "\n\n" + content + "\n\n" + "─".repeat(54) + "\nСформовано на порталі серії «Золотий Сувій» (© ДАРІКСАНВІКІ, 2026)";
+      window.print();
+    }
+
+    // 15-SEC GUIDED VOICE BREATHING ANCHOR (LEAGUE 1)
+    function guideVoiceBreath() {
+      if (!("speechSynthesis" in window)) {
+        doBreath();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const lines = [
+        "Привіт, друже! Це Мудра Сова Аглая. Не поспішай. Зроби перший повільний вдих... і тихий видих.",
+        "Дуже добре! Подивися, як вода в склянці починає світлішати. Другий спокійний вдих... і повільний видих.",
+        "І третій глибокий вдих... і легкий видих. Вода чиста! Тепер твоя голова ясна, і ніхто не зможе тебе налякати."
+      ];
+      const voices = window.speechSynthesis.getVoices() || [];
+      const ukVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("uk"));
+      let step = 0;
+      function speakNext() {
+        if (step >= lines.length) return;
+        const utt = new SpeechSynthesisUtterance(lines[step]);
+        utt.lang = "uk-UA";
+        utt.rate = 0.88;
+        if (ukVoice) utt.voice = ukVoice;
+        utt.onend = () => {
+          if (breaths <= step) doBreath();
+          step++;
+          if (step < lines.length) setTimeout(speakNext, 650);
+        };
+        window.speechSynthesis.speak(utt);
+      }
+      speakNext();
+    }
   </script>
 </body>
 </html>
