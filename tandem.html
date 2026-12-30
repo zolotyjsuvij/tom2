@@ -200,6 +200,54 @@
       border-top: 1px solid #DFD2B5; max-width: 1040px; margin: 0 auto;
     }
     @media (max-width: 640px) { .step-strip { grid-template-columns: 1fr; } .card { padding: 16px; } }
+
+    /* NEW MECHANICS CSS */
+    .scales-wrap {
+      background: #FFFDF7; border: 1.5px solid var(--gold); border-radius: 13px;
+      padding: 16px; margin: 12px 0; text-align: center;
+    }
+    .scales-svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+    .beam-g { transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1); transform-origin: 220px 58px; }
+    .ev-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+    .ev-chip {
+      font-family: Georgia, serif; font-size: 0.84rem; padding: 8px 12px; border-radius: 10px;
+      border: 1.5px solid #CBB88F; background: var(--parchment); color: var(--ink);
+      cursor: pointer; transition: all 0.16s; text-align: left;
+    }
+    .ev-chip:hover:not(:disabled) { border-color: var(--emerald); background: var(--mint); transform: translateY(-1px); }
+    .ev-chip.added { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .ev-chip.zero-w { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); opacity: 0.85; }
+
+    .horizon-switch {
+      display: inline-flex; background: var(--gold-soft); border: 1.5px solid var(--gold);
+      border-radius: 999px; padding: 4px; gap: 4px; margin: 10px 0 14px; flex-wrap: wrap;
+    }
+    .hor-btn {
+      font-family: Georgia, serif; border: none; background: transparent; color: var(--emerald);
+      font-weight: 700; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .hor-btn.active { background: var(--emerald); color: var(--parchment); }
+
+    .gloss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+    .gloss-item {
+      background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem;
+    }
+    .gloss-item strong { display: block; color: var(--emerald); }
+    .gloss-en { font-size: 0.77rem; font-weight: 700; color: var(--bronze); display: block; margin-bottom: 3px; }
+
+    .diary-list { display: grid; gap: 9px; margin-top: 12px; }
+    .diary-item {
+      background: var(--parchment); border-left: 4px solid var(--emerald); border-radius: 0 10px 10px 0;
+      padding: 10px 13px; font-size: 0.88rem; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start;
+    }
+    .diary-item.warn-d { border-left-color: var(--bronze); background: var(--warn-bg); }
+
+    details.sub-drawer {
+      background: #FFFDF8; border: 1.5px solid #DFCFA9; border-radius: 12px; padding: 12px 15px; margin-top: 14px;
+    }
+    details.sub-drawer summary {
+      cursor: pointer; font-weight: 700; color: var(--emerald); font-size: 0.94rem;
+    }
   </style>
 </head>
 <body>
@@ -218,7 +266,8 @@
     <nav class="main-tabs" aria-label="Розділи Майстерні">
       <button class="tab-btn active" onclick="openTab('pen', this)">✍️ Майстерня пера<small>Рентген власного тексту</small></button>
       <button class="tab-btn" onclick="openTab('tandem', this)">🤝 Парний Тандем<small>Дитина + Наставник</small></button>
-      <button class="tab-btn" onclick="openTab('skills', this)">🗣️ «Ні», Докази й Дилеми<small>Переговори + Кейси</small></button>
+      <button class="tab-btn" onclick="openTab('skills', this)">⚖️ Терези й Маніпуляції<small>Докази + Переговори</small></button>
+      <button class="tab-btn" onclick="openTab('global', this)">🌍 Світ і Щоденник<small>UA↔EU/UK + Угоди тижня</small></button>
       <button class="tab-btn" onclick="openTab('mentors', this)">🎓 Зона Наставників<small>Ціна помилки + Шаблони</small></button>
     </nav>
 
@@ -386,6 +435,49 @@
     <!-- TAB 3: SAYING NO + 5 ELEMENTS OF E-EVIDENCE + DILEMMAS & HISTORY -->
     <!-- ================================================================== -->
     <section id="skills" class="section">
+      <!-- 3.0A: EVIDENCE SCALES (PHYSICAL WEIGHT OF PROOF) -->
+      <div class="card warm">
+        <span class="pill dark">Нова механіка · «Терези доказів» (ст. 77, 81, 100 ЦПК)</span>
+        <h2>⚖️ Зваж докази: чому порожній крик важить 0 грамів</h2>
+        <p>Магазин відмовляє в заміні бракованих навушників і кричить: «Ви самі їх впустили!». Натискай на картки нижче, щоб покласти їх на шальки терезів і побачити, що реально переважує в суді:</p>
+        <div class="scales-wrap">
+          <svg class="scales-svg" viewBox="0 0 440 165" aria-label="Терези доказів">
+            <rect x="155" y="148" width="130" height="10" rx="4" fill="#9E6B1E"/>
+            <rect x="214" y="54" width="12" height="96" rx="3" fill="#C99A4B"/>
+            <circle cx="220" cy="52" r="8" fill="#1E4D3B" stroke="#C99A4B" stroke-width="2"/>
+            <g id="evBeam" class="beam-g">
+              <rect x="64" y="54" width="312" height="8" rx="4" fill="#9E6B1E"/>
+              <line x1="88" y1="62" x2="54" y2="108" stroke="#9E6B1E" stroke-width="2"/>
+              <line x1="88" y1="62" x2="122" y2="108" stroke="#9E6B1E" stroke-width="2"/>
+              <path d="M 44 108 L 132 108 Q 124 132 88 132 Q 52 132 44 108 Z" fill="#1E4D3B"/>
+              <text id="evLeftTxt" x="88" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#FDF8EC">Твій щит: 0</text>
+
+              <line x1="352" y1="62" x2="318" y2="108" stroke="#9E6B1E" stroke-width="2"/>
+              <line x1="352" y1="62" x2="386" y2="108" stroke="#9E6B1E" stroke-width="2"/>
+              <path d="M 308 108 L 396 108 Q 388 132 352 132 Q 316 132 308 108 Z" fill="#A63A3A"/>
+              <text id="evRightTxt" x="352" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#FDF8EC">Опонент: 0</text>
+            </g>
+          </svg>
+          <div id="evPool" class="ev-pool"></div>
+          <button class="btn sm outline" onclick="resetScales()">↺ Очистити шальки</button>
+        </div>
+        <div id="evScaleFb" class="feedback"></div>
+      </div>
+
+      <!-- 3.0B: MANIPULATION DETECTOR -->
+      <div class="card">
+        <span class="pill bronze">Нова механіка · Детектор маніпуляцій (назви прийом — і він втрачає силу)</span>
+        <h2>🔎 Розпізнай тип тиску за однією фразою</h2>
+        <p style="margin-bottom:8px;">Те, що ти вмієш назвати по імені, перестає тобою керувати. Прочитай реальну фразу й визнач прийом (раунд <strong id="manIdx">1</strong> / 5):</p>
+        <div id="manPhrase" class="quote-box" style="font-size:1.02rem; font-weight:700;"></div>
+        <div id="manOpts" class="choice-grid"></div>
+        <div id="manFb" class="feedback"></div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="manNextBtn" class="btn sm" style="display:none;" onclick="nextMan()">Наступна фраза →</button>
+          <button class="btn sm outline" onclick="initMan()">Почати детектор заново</button>
+        </div>
+      </div>
+
       <!-- 3.1 Broken Record & Partial Agreement -->
       <div class="card warm">
         <span class="pill bronze">Психологія переговорів · Як сказати «Ні» без провини</span>
@@ -460,6 +552,75 @@
             Компанія надрукувала рекламу: «Хто купить нашу кульку від грипу і все одно захворіє — отримає 100 фунтів! Гроші вже лежать у банку!». Місіс Карліл захворіла, а фірма сказала: «Та то був просто рекламний жарт!». Суд вирішив: <strong>чітка публічна обіцянка = обов’язковий договір</strong>. Тому слова на банерах і гарантіях зв’язують продавця!
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: GLOBAL SHIELD (UA <-> EU / UK) + BILINGUAL GLOSSARY + DIARY -->
+    <!-- ================================================================== -->
+    <section id="global" class="section">
+      <div class="card blue">
+        <span class="pill dark">Для підлітків в Україні, Європі та Британії · UA ↔ EU / UK</span>
+        <h2>🌍 Глобальний Щит студента (14–18+ років)</h2>
+        <p>Навіть у престижних закордонних школах та університетах рідко вчать прикладному захисту в побуті. Перемикай горизонт між Україною та ЄС/Британією, щоб бачити спільний принцип і критичні місцеві правила:</p>
+        <div class="horizon-switch" role="tablist">
+          <button id="horBtn_ua" class="hor-btn active" onclick="setHorizon('ua')">🇺🇦 Україна</button>
+          <button id="horBtn_eu" class="hor-btn" onclick="setHorizon('eu')">🇪🇺 ЄС / 🇬🇧 Британія / Світ</button>
+        </div>
+        <div id="horizonCards" class="table-2col"></div>
+      </div>
+
+      <!-- BILINGUAL GLOSSARY UA <-> EN -->
+      <div class="card warm">
+        <span class="pill bronze">Міжнародна мова угод і фінансів · 12 ключових понять</span>
+        <h3>📘 Двомовний міні-словник Стратега (UA ↔ EN)</h3>
+        <p style="margin-top:0; font-size:0.9rem;">Ці 12 термінів зрозуміє будь-який юрист, банк чи університетський офіс від Києва до Лондона й Торонто:</p>
+        <div class="gloss-grid">
+          <div class="gloss-item"><span class="gloss-en">Offer &amp; Acceptance</span><strong>Оферта й Акцепт</strong>Чітка пропозиція + ясна згода. Мовчання саме по собі не створює угоди.</div>
+          <div class="gloss-item"><span class="gloss-en">Estoppel</span><strong>Заборона суперечливої поведінки</strong>Не можна «перевзуватися в повітрі» після того, як вчора письмово схвалив умову чи роботу.</div>
+          <div class="gloss-item"><span class="gloss-en">Contra Proferentem</span><strong>На користь слабшої сторони</strong>Нечіткий або двозначний пункт стандартного договору тлумачиться проти його автора.</div>
+          <div class="gloss-item"><span class="gloss-en">Cooling-off Period (14 days)</span><strong>Період охолодження (14 днів)</strong>Право повернути належну онлайн-покупку в Україні (ст. 9) та ЄС (Директива 2011/83/ЄС).</div>
+          <div class="gloss-item"><span class="gloss-en">Chargeback (120 days)</span><strong>Повернення карткового платежу</strong>Оскарження оплати Visa/Mastercard через свій банк. Не працює для P2P-переказів на картку!</div>
+          <div class="gloss-item"><span class="gloss-en">Money Mule / AML</span><strong>Дроп / Фінмоніторинг</strong>Переказ чужих сумнівних грошей через свою картку = ризик блокування на роки (у UK — CIFAS 6 р.) і ст. 209 ККУ.</div>
+          <div class="gloss-item"><span class="gloss-en">Source of Funds</span><strong>Походження коштів</strong>Документальне підтвердження, звідки гроші на рахунку (переказ батьків, стипендія, контракт).</div>
+          <div class="gloss-item"><span class="gloss-en">Notice Period / Kündigungsfrist</span><strong>Строк попередження про вихід</strong>Обов’язковий строк письмового розірвання підписки, спортзалу чи оренди в ЄС до автоподовження.</div>
+          <div class="gloss-item"><span class="gloss-en">Check-in Inventory</span><strong>Акт огляду при заїзді</strong>Фото/відео всіх подряпин і меблів у день заселення — головний щит твого депозиту.</div>
+          <div class="gloss-item"><span class="gloss-en">Bailment &amp; Fiduciary Duty</span><strong>Зберігання й Обов’язок лояльності</strong>Чужу річ бережуть і не змішують спільні кошти з особистою кишенею.</div>
+          <div class="gloss-item"><span class="gloss-en">Burden of Proof</span><strong>Тягар доведення</strong>Хто звинувачує чи вимагає — той приносить докази. Порожнє припущення важить 0 (ст. 81 ЦПК).</div>
+          <div class="gloss-item"><span class="gloss-en">Severability / Blue Pencil</span><strong>Правило синього олівця</strong>Один несправедливий пункт можна викреслити, зберігши чесну частину угоди (ст. 217 ЦКУ).</div>
+        </div>
+      </div>
+
+      <!-- GUARDIAN REAL-LIFE DEAL DIARY (localStorage) -->
+      <div class="card mint">
+        <span class="pill">Живий трекер звички · 100% приватно на твоєму пристрої</span>
+        <h2>📓 Щоденник реальних угод Вартового</h2>
+        <p style="margin-top:0;">Запиши одну реальну подію цього тижня (покупка, підписка, обмін із другом, запис на секцію, підробіток) і пропусти її через <strong>4 питання Якоря</strong> — так знання перетворюються на м’язову пам’ять!</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="gdTitle">Що це була за угода / ситуація?</label>
+            <input id="gdTitle" placeholder="Напр.: Купівля кросівок онлайн / Підписка на додаток / Обмін" />
+          </div>
+          <div class="field">
+            <label for="gdNote">Головний висновок для себе (1 фраза):</label>
+            <input id="gdNote" placeholder="Напр.: перевірив 6-ту сторінку і попросив післяплату з оглядом" />
+          </div>
+        </div>
+
+        <div class="check-list">
+          <label class="check-row"><input type="checkbox" id="gd_c1" /><span>1. Прочитав(ла) повні умови й підсумкову ціну ДО оплати чи підпису</span></label>
+          <label class="check-row"><input type="checkbox" id="gd_c2" /><span>2. Зберіг(ла) доказ (чек, скриншот із датою й URL, відео або розписку)</span></label>
+          <label class="check-row"><input type="checkbox" id="gd_c3" /><span>3. Не піддався(лась) штучному поспіху, таймеру чи чужому тиску</span></label>
+          <label class="check-row"><input type="checkbox" id="gd_c4" /><span>4. Угода чесна в обидва боки (щит, а не пастка)</span></label>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn bronze sm" onclick="addDealEntry()">📖 Додати запис у мій Щоденник</button>
+          <button class="btn sm outline" onclick="clearDealDiary()">Очистити записи</button>
+        </div>
+        <div id="gdList" class="diary-list"></div>
       </div>
     </section>
 
@@ -994,6 +1155,226 @@
 
     // INIT
     updateKindPrompt();
+    // =========================================================================
+    // NEW MECHANIC 1: EVIDENCE SCALES (PHYSICAL WEIGHT OF PROOF)
+    // =========================================================================
+    const EV_CARDS = [
+      { id: "e1", side: "left", w: 35, label: "🧾 Фіскальний чек із датою та назвою товару", note: "+35 ваги! Чек підтверджує факт угоди й дату початку гарантійного строку (ст. 8 ЗУ № 1023-XII)." },
+      { id: "e2", side: "left", w: 40, label: "🎥 1-хв. відео розпакування із цілою пломбою", note: "+40 ваги! Прямий електронний доказ (ст. 100 ЦПК), що дефект існував ДО передачі (ст. 679 ЦКУ)." },
+      { id: "e3", side: "left", w: 25, label: "📱 Повний скриншот чату з датою й URL (обіцянка обміну)", note: "+25 ваги! Вмикає естопель — продавець не може заперечувати власні вчорашні обіцянки." },
+      { id: "e4", side: "right", w: 0, label: "🗣️ Крик продавця: «Ви самі їх впустили, очевидно ж!»", note: "0 грамів ваги! За ст. 81 ЦПК голослівне припущення без доказів не має жодної сили." },
+      { id: "e5", side: "right", w: 0, label: "📄 Ксерокопія «внутрішніх правил» без підпису й оригіналу", note: "0 грамів ваги! За ч. 6 ст. 95 ЦПК ксерокопія без оригіналу за заявою сумніву не є доказом." },
+      { id: "e6", side: "right", w: 15, label: "📦 Підписана накладна пошти про отримання коробки", note: "+15 ваги опоненту (формально коробку прийнято) — але відео цілої пломби й прихований дефект легко переважують!" }
+    ];
+    let evUsed = new Set();
+    let evL = 0, evR = 0;
+
+    function renderScales() {
+      document.getElementById("evLeftTxt").textContent = "Твій щит: " + evL;
+      document.getElementById("evRightTxt").textContent = "Опонент: " + evR;
+      const diff = evL - evR;
+      const angle = Math.max(-14, Math.min(14, -diff * 0.16));
+      document.getElementById("evBeam").style.transform = `rotate(${angle}deg)`;
+      document.getElementById("evPool").innerHTML = EV_CARDS.map(c => {
+        const used = evUsed.has(c.id);
+        const cls = used ? (c.w === 0 ? "ev-chip zero-w" : "ev-chip added") : "ev-chip";
+        return `<button class="${cls}" ${used ? "disabled" : ""} onclick="pickEv('${c.id}')">${c.label}</button>`;
+      }).join("");
+    }
+
+    function pickEv(id) {
+      const c = EV_CARDS.find(x => x.id === id);
+      if (!c || evUsed.has(id)) return;
+      evUsed.add(id);
+      if (c.side === "left") evL += c.w;
+      else evR += c.w;
+      renderScales();
+      const cls = c.w === 0 ? "warn" : (c.side === "left" ? "ok" : "warn");
+      showFb("evScaleFb", cls, `<strong>${c.label}:</strong> ${c.note}`);
+    }
+
+    function resetScales() {
+      evUsed.clear(); evL = 0; evR = 0;
+      document.getElementById("evScaleFb").className = "feedback";
+      renderScales();
+    }
+
+    // =========================================================================
+    // NEW MECHANIC 2: MANIPULATION DETECTOR
+    // =========================================================================
+    const MAN_CASES = [
+      {
+        phrase: "«Залишилася остання пара! Знижка 40% згорить через 4 хвилини — скидай на картку прямо зараз!»",
+        ans: "urgency",
+        opts: [
+          { k: "urgency", t: "⏱️ Фейкова терміновість (вимикання логіки таймером)" },
+          { k: "shame", t: "😳 Тиск соромом" },
+          { k: "initiator", t: "📝 Підміна ініціатора" },
+          { k: "burden", t: "⚖️ Перекладання тягаря доведення" }
+        ],
+        counter: "Спокійна контрфраза: «Якщо знижка справжня — вона зачекає 10 хвилин, поки я перевірю умови й офіційний рахунок»."
+      },
+      {
+        phrase: "«Ти що, не довіряєш мені?! Усі нормальні клієнти підписують бланк не читаючи, а ти затримуєш чергу!»",
+        ans: "shame",
+        opts: [
+          { k: "urgency", t: "⏱️ Фейкова терміновість" },
+          { k: "shame", t: "😳 Тиск соромом і маніпуляція «довірою»" },
+          { k: "easy", t: "💸 Ілюзія легких грошей" },
+          { k: "half", t: "🪶 Напівправда" }
+        ],
+        counter: "Спокійна контрфраза («Заїжджена платівка»): «Я поважаю вашу роботу. І я прочитаю договір повністю перед підписом»."
+      },
+      {
+        phrase: "«Підпишіть анкету: “Я, клієнт, ПРОШУ ПРИЄДНАТИ мене до Правил у закритій папці директора”»",
+        ans: "initiator",
+        opts: [
+          { k: "initiator", t: "📝 Підміна ініціатора + «темна комора» умов" },
+          { k: "shame", t: "😳 Тиск соромом" },
+          { k: "easy", t: "💸 Ілюзія легких грошей" },
+          { k: "burden", t: "⚖️ Перекладання тягаря доведення" }
+        ],
+        counter: "Спокійна контрфраза: «Покажіть повні правила й тарифи на сьогодні ДО підпису — інакше я вписую тверду суму сам або не підписую»."
+      },
+      {
+        phrase: "«Нічого не знаємо! Раз коробку забрали з пошти — доведіть самі за свій рахунок, що не ви її розбили!»",
+        ans: "burden",
+        opts: [
+          { k: "urgency", t: "⏱️ Фейкова терміновість" },
+          { k: "initiator", t: "📝 Підміна ініціатора" },
+          { k: "burden", t: "⚖️ Перекладання тягаря доведення на споживача" },
+          { k: "easy", t: "💸 Ілюзія легких грошей" }
+        ],
+        counter: "Спокійна контрфраза: «За ст. 679 ЦКУ та ст. 8 ЗУ № 1023-XII за прихований дефект відповідає продавець; додаю відео розпакування із цілою пломбою»."
+      },
+      {
+        phrase: "«Просто прийми 3 перекази на свою картку й зніми готівку — тобі 2 000 грн чистими, тільки батькам не кажи!»",
+        ans: "easy",
+        opts: [
+          { k: "easy", t: "💸 Ілюзія легких грошей + ізоляція від дорослих (пастка дропа)" },
+          { k: "shame", t: "😳 Тиск соромом" },
+          { k: "burden", t: "⚖️ Перекладання тягаря доведення" },
+          { k: "initiator", t: "📝 Підміна ініціатора" }
+        ],
+        counter: "Спокійна контрфраза: «Моя картка й КЕП — як паспорт, у чужих переказах не беру участі» (+ блокування й розмова з батьками)."
+      }
+    ];
+    let manI = 0;
+
+    function initMan() { manI = 0; renderMan(); }
+    function renderMan() {
+      const c = MAN_CASES[manI];
+      document.getElementById("manIdx").textContent = manI + 1;
+      document.getElementById("manPhrase").textContent = c.phrase;
+      document.getElementById("manOpts").innerHTML = c.opts.map(o =>
+        `<button class="choice-btn" onclick="pickMan('${o.k}', this)">${o.t}</button>`
+      ).join("");
+      document.getElementById("manNextBtn").style.display = "none";
+      document.getElementById("manFb").className = "feedback";
+    }
+    function pickMan(k, btn) {
+      const c = MAN_CASES[manI];
+      if (k === c.ans) {
+        btn.classList.add("good");
+        btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+        showFb("manFb", "ok", "<strong>✅ Точно названо!</strong> " + c.counter);
+        if (manI < MAN_CASES.length - 1) document.getElementById("manNextBtn").style.display = "inline-flex";
+      } else {
+        btn.classList.add("bad");
+        showFb("manFb", "err", "Придивися уважніше до головного гачка в цій фразі — спробуй інший тип маніпуляції!");
+      }
+    }
+    function nextMan() { if (manI < MAN_CASES.length - 1) { manI++; renderMan(); } }
+
+    // =========================================================================
+    // NEW MECHANIC 3: GLOBAL HORIZON SWITCHER (UA <-> EU / UK)
+    // =========================================================================
+    const HORIZON_DATA = {
+      ua: [
+        { t: "🏠 Оренда житла / гуртожитку", b: "Обов’язково підписуй письмовий договір і <strong>Акт приймання-передачі з фото</strong> всіх лічильників та меблів (ст. 811–815 ЦКУ). Завдаток фіксуй письмово, а не «на слово»." },
+        { t: "📱 Підписки та онлайн-покупки", b: "Належний непродовольчий товар — повернення за <strong>14 днів</strong> (ст. 9 ЗУ № 1023-XII); брак — протягом гарантії (ст. 8). Оплачуй через checkout сайту (<strong>Chargeback до 120 днів</strong>), а не P2P на особисту картку!" },
+        { t: "🚨 Фінмоніторинг і Дроп-схеми", b: "Передача картки чи КЕП або «прийняти переказ за 2 000 грн» = чорний список банків, стягнення всієї суми за <strong>ст. 1212 ЦКУ</strong> та кримінальна відповідальність із 16 років (<strong>ст. 209 ККУ</strong>)." },
+        { t: "💳 Перші доходи й податки", b: "Для фрилансу — 5 рядків ТЗ + передоплата 30–50% + вихідні файли після повної оплати. Офіційна робота з 14–16 років — лише з письмовим трудовим договором і згодою батьків (ст. 188 КЗпП)." }
+      ],
+      eu: [
+        { t: "🏠 Student Housing (Оренда в ЄС / UK)", b: "Ніколи не надсилай депозит ДО особистого або відео-огляду квартири! Фіксуй <strong>Check-in Inventory</strong> із фото в перший день. У Британії перевіряй, що депозит покладено в захищену схему (<strong>Tenancy Deposit Scheme</strong>)." },
+        { t: "📱 Автоподовження й Notice Period", b: "У Німеччині, Польщі та UK спортзали й мобільні контракти часто мають суворий <strong>Notice Period (Kündigungsfrist)</strong>: «я просто перестав ходити» створює реальний борг! Покупки онлайн у ЄС мають <strong>14-day Cooling-off Period</strong> (Директива 2011/83/ЄС) + <strong>Chargeback 120 днів</strong>." },
+        { t: "🚨 Money Mule / AML / CIFAS", b: "Європейські банки (Revolut, Wise, локальні банки) жорстко перевіряють <strong>Source of Funds</strong>. Сумнівний переказ від «знайомого» може принести маркер <strong>CIFAS у Британії на 6 років</strong> (заборона на банківські рахунки) і ризик анулювання студентської візи!" },
+        { t: "💳 FX-комісії та правило 183 днів", b: "Завжди плати в місцевій валюті картки (уникай подвійної конвертації DCC у терміналах!). Якщо перебуваєш у країні ЄС понад <strong>183 дні на рік</strong> і маєш онлайн-дохід — перевіряй правила податкової резидентності та звітності. Для особистих покупок на AliExpress Конвенція CISG не діє (ст. 2(a))." }
+      ]
+    };
+
+    function setHorizon(code) {
+      document.getElementById("horBtn_ua").classList.toggle("active", code === "ua");
+      document.getElementById("horBtn_eu").classList.toggle("active", code === "eu");
+      document.getElementById("horizonCards").innerHTML = HORIZON_DATA[code].map(c =>
+        `<div class="card" style="margin-bottom:0;"><h3 style="margin-top:0;">${c.t}</h3><p style="margin-bottom:0; font-size:0.9rem;">${c.b}</p></div>`
+      ).join("");
+    }
+
+    // =========================================================================
+    // NEW MECHANIC 4: GUARDIAN REAL-LIFE DEAL DIARY (localStorage)
+    // =========================================================================
+    const DEAL_KEY = "zs_guardian_real_deals";
+    function loadDeals() {
+      try { return JSON.parse(localStorage.getItem(DEAL_KEY) || "[]"); } catch (e) { return []; }
+    }
+    function saveDeals(arr) {
+      try { localStorage.setItem(DEAL_KEY, JSON.stringify(arr.slice(0, 20))); } catch (e) {}
+    }
+    function renderDeals() {
+      const list = loadDeals();
+      const box = document.getElementById("gdList");
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:0.86rem; color:var(--muted);">Поки порожньо. Запиши свою першу реальну покупку, підписку чи домовленість тижня!</div>`;
+        return;
+      }
+      box.innerHTML = list.map((d, idx) => `
+        <div class="diary-item ${d.score < 3 ? 'warn-d' : ''}">
+          <div>
+            <strong>${escapeHtml(d.title)}</strong> <span style="font-size:0.78rem; color:var(--muted);">(${d.date} · Якір: ${d.score}/4)</span>
+            ${d.note ? `<div style="margin-top:3px;">${escapeHtml(d.note)}</div>` : ""}
+          </div>
+          <button class="btn sm outline" onclick="removeDeal(${idx})" aria-label="Видалити">✕</button>
+        </div>
+      `).join("");
+    }
+    function addDealEntry() {
+      const title = document.getElementById("gdTitle").value.trim();
+      const note = document.getElementById("gdNote").value.trim();
+      if (title.length < 2) {
+        alert("Напиши коротку назву реальної угоди чи ситуації!");
+        return;
+      }
+      const score = [1,2,3,4].filter(i => document.getElementById("gd_c" + i).checked).length;
+      const list = loadDeals();
+      list.unshift({
+        date: new Date().toLocaleDateString("uk-UA", { day: "2-digit", month: "short" }),
+        title: title, note: note, score: score
+      });
+      saveDeals(list);
+      document.getElementById("gdTitle").value = "";
+      document.getElementById("gdNote").value = "";
+      [1,2,3,4].forEach(i => { document.getElementById("gd_c" + i).checked = false; });
+      renderDeals();
+    }
+    function removeDeal(idx) {
+      const list = loadDeals();
+      list.splice(idx, 1);
+      saveDeals(list);
+      renderDeals();
+    }
+    function clearDealDiary() {
+      saveDeals([]);
+      renderDeals();
+    }
+
+    // INIT NEW MECHANICS
+    renderScales();
+    initMan();
+    setHorizon("ua");
+    renderDeals();
+
     initTandemCase();
     initNeg();
   </script>
