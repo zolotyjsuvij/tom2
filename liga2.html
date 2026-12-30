@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Золотий Сувій · Ліга 2 (10–13 р.) — Штаб Клубу Вартових (Д1–Д7)</title>
+  <style>
+    :root {
+      --emerald: #1E4D3B;
+      --emerald-dark: #133427;
+      --bronze: #9E6B1E;
+      --gold: #C99A4B;
+      --gold-soft: #F4E6C5;
+      --parchment: #FDF8EC;
+      --mint: #F2F7F4;
+      --white: #FFFFFF;
+      --ink: #1F2622;
+      --muted: #55615A;
+      --ok-bg: #E7F5ED; --ok-border: #2C7A4E; --ok-text: #164C2E;
+      --err-bg: #FDECEC; --err-border: #C53030; --err-text: #861C1C;
+      --warn-bg: #FEF6E3; --warn-border: #C99A4B; --warn-text: #7A4E10;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(30, 77, 59, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Georgia, "Times New Roman", serif;
+      background: var(--parchment); color: var(--ink); line-height: 1.62;
+    }
+    .topbar {
+      background: var(--emerald-dark); color: var(--parchment);
+      padding: 10px 16px; border-bottom: 2px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .back-link {
+      color: #F4D89B; text-decoration: none; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid rgba(201,154,75,0.55); padding: 5px 11px; border-radius: 8px;
+    }
+    .back-link:hover { background: rgba(201,154,75,0.2); }
+
+    .hero {
+      background: linear-gradient(135deg, #163C2D 0%, var(--emerald) 65%, #27624B 100%);
+      color: var(--parchment); padding: 24px 16px 20px; text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-tag {
+      display: inline-block; font-size: 0.76rem; letter-spacing: 0.13em; text-transform: uppercase;
+      color: #F4D89B; border: 1px solid rgba(201,154,75,0.55); padding: 3px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 3.4vw, 1.95rem); color: #FFFDF7; }
+    .hero p { margin: 0 auto; max-width: 760px; font-size: 0.94rem; color: #DCECE4; }
+
+    .balance-wrap {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(19, 52, 39, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold); padding: 9px 14px; color: var(--parchment);
+    }
+    .balance-inner {
+      max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .meters {
+      display: grid; grid-template-columns: repeat(4, minmax(105px, 1fr)); gap: 8px; flex: 1 1 540px;
+    }
+    .meter {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(201,154,75,0.4);
+      border-radius: 9px; padding: 5px 8px;
+    }
+    .meter-top { display: flex; justify-content: space-between; font-size: 0.75rem; color: #F4E6C5; margin-bottom: 4px; }
+    .meter-bar { height: 6px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #F4D89B); transition: width 0.35s ease; }
+    .meter-fill.low { background: #E06666; }
+    .meter-fill.high { background: #6AD29A; }
+
+    .container { max-width: 1020px; margin: 18px auto 52px; padding: 0 14px; }
+
+    /* 7 MISSION TABS */
+    .case-tabs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 8px; margin-bottom: 18px;
+    }
+    .case-btn {
+      font-family: Georgia, serif; padding: 10px 8px; border-radius: 11px;
+      border: 1.5px solid var(--gold); background: var(--white); color: var(--emerald);
+      font-weight: 700; font-size: 0.84rem; cursor: pointer; text-align: center; transition: all 0.16s ease;
+    }
+    .case-btn small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .case-btn.done { border-color: var(--ok-border); background: #F1FAF4; }
+    .case-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .case-btn.active small { color: #D7EAE0; }
+
+    .panel { display: none; animation: fadeIn 0.24s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card.warm { background: #FFFBF0; }
+    .card.mint { background: var(--mint); }
+    .card h2 { margin: 0 0 8px; color: var(--emerald); font-size: 1.28rem; }
+    .card h3 { margin: 0 0 8px; color: var(--emerald); font-size: 1.05rem; }
+
+    .pill {
+      display: inline-block; background: var(--mint); color: var(--emerald);
+      border: 1px solid var(--gold); border-radius: 999px; padding: 3px 11px;
+      font-size: 0.76rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .pill.bronze { background: var(--warn-bg); color: var(--bronze); }
+
+    .doc-paper {
+      background: #FFFDF6; border: 2px double var(--gold); border-radius: 10px;
+      padding: 15px 17px; font-size: 0.94rem; line-height: 1.75; margin: 12px 0;
+    }
+    .trap-span {
+      display: inline; padding: 2px 5px; border-radius: 6px; cursor: pointer;
+      border-bottom: 1.5px dashed var(--bronze); transition: all 0.18s ease;
+    }
+    .trap-span:hover { background: var(--gold-soft); }
+    .trap-span.found { background: #FCE3E3; color: var(--err-text); border: 1.5px solid var(--err-border); font-weight: 700; }
+    .strike-span {
+      display: inline; padding: 2px 5px; border-radius: 6px; cursor: pointer;
+      border-bottom: 1.5px dashed #3B6E8C;
+    }
+    .strike-span:hover { background: #E3F0FA; }
+    .strike-span.struck {
+      background: #E3F0FA; color: #245373; text-decoration: line-through;
+      text-decoration-thickness: 2.5px; text-decoration-color: #1B5E91; font-weight: 700;
+    }
+
+    .choice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .choice-btn {
+      font-family: Georgia, serif; text-align: left; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid #D4C198; background: var(--parchment); color: var(--ink);
+      font-size: 0.9rem; cursor: pointer; transition: all 0.16s ease;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--emerald); background: var(--mint); }
+    .choice-btn.good { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .choice-btn.bad { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .choice-btn.mid { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+
+    .btn {
+      font-family: Georgia, serif; display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; border: 1.5px solid var(--gold);
+      background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--emerald-dark); }
+    .btn.bronze { background: var(--bronze); color: var(--white); }
+    .btn.outline { background: var(--parchment); color: var(--emerald); }
+    .btn.sm { padding: 7px 11px; font-size: 0.82rem; }
+
+    .feedback {
+      margin-top: 12px; padding: 12px 15px; border-radius: 10px; font-size: 0.92rem; display: none;
+    }
+    .feedback.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err-text); border: 1.5px solid var(--err-border); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn-text); border: 1.5px solid var(--warn-border); }
+
+    .pressure-wrap {
+      background: #FFF6EE; border: 1.5px solid #D69E66; border-radius: 12px;
+      padding: 14px; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    }
+    .pressure-bar { width: 100%; height: 11px; background: #EFE4D4; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .pressure-fill { height: 100%; background: linear-gradient(90deg, #D9534F, #E88B48); transition: width 0.4s ease; }
+
+    .envelope-card {
+      background: #ECEAE3; border: 2px solid #8F8B7E; border-radius: 12px;
+      padding: 16px; margin: 12px 0; position: relative;
+    }
+    .stamp-badge {
+      display: inline-block; border: 2px dashed #6A3FA0; color: #542C85;
+      padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.84rem;
+      background: #F6F0FC; cursor: pointer;
+    }
+    .stamp-badge:hover { background: #E9DBF9; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+    .field label { font-size: 0.85rem; font-weight: 700; color: var(--emerald); }
+    .field input, .field textarea {
+      font-family: Georgia, serif; padding: 9px 11px; border: 1.5px solid #CBB88F;
+      border-radius: 9px; background: var(--parchment); font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center; padding: 18px 16px 32px; font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid #DFD2B5; max-width: 1020px; margin: 0 auto;
+    }
+    @media (max-width: 640px) { .meters { grid-template-columns: repeat(2, 1fr); } .card { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← Повернутися в Гавань Тому 2</a>
+    <span style="font-size:0.84rem; color:#DCECE4;">Закрито справ Клубу: <strong id="doneCount" style="color:#F4D89B;">0</strong> / 7</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-tag">Ліга 2 · 10–13 років · Супутник книги «Вартові чесних слів»</div>
+    <h1>🧭 Штаб Клубу Вартових: 7 нових справ (Д1–Д7)</h1>
+    <p>Свіжі розслідування без спойлерів книги: рентген «пункту 99», 9-та сторінка, дуель у 4 раундах, конверт із двома датами, «Сито доказів», дві бурі та «Синій олівець».</p>
+  </header>
+
+  <div class="balance-wrap">
+    <div class="balance-inner">
+      <div class="meters">
+        <div class="meter"><div class="meter-top"><span>🧘 Спокій</span><strong id="mCalmVal">70%</strong></div><div class="meter-bar"><div id="mCalmBar" class="meter-fill" style="width:70%"></div></div></div>
+        <div class="meter"><div class="meter-top"><span>🪙 Ресурс</span><strong id="mMoneyVal">70%</strong></div><div class="meter-bar"><div id="mMoneyBar" class="meter-fill" style="width:70%"></div></div></div>
+        <div class="meter"><div class="meter-top"><span>⏳ Час</span><strong id="mTimeVal">70%</strong></div><div class="meter-bar"><div id="mTimeBar" class="meter-fill" style="width:70%"></div></div></div>
+        <div class="meter"><div class="meter-top"><span>🛡️ Чисті руки</span><strong id="mHandsVal">80%</strong></div><div class="meter-bar"><div id="mHandsBar" class="meter-fill high" style="width:80%"></div></div></div>
+      </div>
+      <button class="btn sm outline" onclick="resetProgress()">Скинути прогрес</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <nav class="case-tabs" aria-label="Справи Д1–Д7">
+      <button id="tabBtn_d1" class="case-btn active" onclick="openCase('d1', this)">Д1 · Світло<small>Пункт 99</small></button>
+      <button id="tabBtn_d2" class="case-btn" onclick="openCase('d2', this)">Д2 · 9-та стор.<small>Ціна і міст</small></button>
+      <button id="tabBtn_d3" class="case-btn" onclick="openCase('d3', this)">Д3 · Дуель<small>4 раунди</small></button>
+      <button id="tabBtn_d4" class="case-btn" onclick="openCase('d4', this)">Д4 · Конверт<small>15 днів + 444</small></button>
+      <button id="tabBtn_d5" class="case-btn" onclick="openCase('d5', this)">Д5 · Сито<small>План А впав</small></button>
+      <button id="tabBtn_d6" class="case-btn" onclick="openCase('d6', this)">Д6 · Буря<small>Форс-мажор</small></button>
+      <button id="tabBtn_d7" class="case-btn" onclick="openCase('d7', this)">Д7 · Олівець<small>До-віра</small></button>
+    </nav>
+
+    <!-- ================================================================ Д1 -->
+    <section id="d1" class="panel active">
+      <div class="card warm">
+        <span class="pill">Справа Д1 · «Скейт-парк “Вітер” і хитре слово “Прошу”»</span>
+        <h2>1. Рентген бланка ДО підпису</h2>
+        <p>Натисни прямо на <strong>3 приховані пастки</strong> у бланку Ворони (знайдено: <strong id="d1Cnt">0</strong> / 3):</p>
+        <div class="doc-paper">
+          <strong>ЗАЯВА УЧАСНИКА СКЕЙТ-ПАРКУ</strong><br>
+          «Я, учасник парку, <span class="trap-span" data-k="1" onclick="d1Trap(this, 'Пастка підміни першого кроку! Слова “ПРОШУ ПРИЄДНАТИ” роблять тебе автором пропозиції на секретні правила з комори.')">ПРОШУ ПРИЄДНАТИ мене до Секретних Правил (пункт 99) у сейфі директора</span>.<br>
+          Ціна на вивісці — 80 (вісімдесят) горішків на сезон, але <span class="trap-span" data-k="2" onclick="d1Trap(this, 'Зміна ціни на день оплати без фіксації — це кіт у мішку! Правило, яке не витримує денного світла, не зв’язує чесного покупця.')">остаточний тариф визначається на день видачі шолома</span>.<br>
+          <span class="trap-span" data-k="3" onclick="d1Trap(this, 'Нав’язаний пункт проти споживача! Діє щит слабшої сторони: нечіткі й хижі умови тлумачаться проти автора тексту (ст. 18 ЗУ № 1023-XII).')">Учасник наперед відмовляється від будь-яких претензій і звернень до суду</span>».
+        </div>
+        <div id="d1Fb1" class="feedback"></div>
+
+        <h3>2. Твій хід стратега (План А):</h3>
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="d1Move('blind', this)">Підписати як є, бо друзі вже чекають на рампі</button>
+          <button class="choice-btn" onclick="d1Move('counter', this)">Спокійно перехопити хід: «Раз це МОЯ заява — вписую тверду ціну 80 (вісімдесят) горішків, прошу копію тарифів на сьогодні й викреслюю пункт 99»</button>
+          <button class="choice-btn" onclick="d1Move('yell', this)">Порвати бланк і накричати на адміністратора</button>
+        </div>
+        <div id="d1Fb2" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ Д2 -->
+    <section id="d2" class="panel">
+      <div class="card warm">
+        <span class="pill bronze">Справа Д2 · «Клуб робототехніки й 9-та сторінка»</span>
+        <h2>Перевір «ціну-хамелеона» й третю опору мосту</h2>
+        <p>На 1-й сторінці контракту на 4 сезони написано великими літерами: <strong>400 (чотириста) горішків (по 100 за сезон)</strong>. На початку 2-го сезону прийшов рахунок на <strong>130 горішків (+30%)</strong>. Перегорни на 9-ту сторінку й звір із «Лісовим Вісником»:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <button class="btn sm outline" onclick="d2ShowPage(1)">📄 1-ша сторінка</button>
+          <button class="btn sm bronze" onclick="d2ShowPage(9)">🔍 9-та сторінка (дрібний шрифт)</button>
+          <button class="btn sm" onclick="d2ShowPage(0)">📰 Офіційний «Лісовий Вісник»</button>
+        </div>
+        <div id="d2PageBox" class="doc-paper"><strong>Сторінка 1:</strong> «Базова вартість навчання — 400 (чотириста) золотих горішків за 4 сезони, по 100 горішків за сезон».</div>
+
+        <h3>Яку суму родина має сплатити по-чесному (і що ще треба перевірити)?</h3>
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="d2Answer('130', this)">130 горішків — раз на 9-й сторінці є слово «індексація», сперечатися марно</button>
+          <button class="choice-btn" onclick="d2Answer('108', this)">Щонайбільше 108 горішків (100 + офіційні 8% інфляції): письмово запросити розрахунок за формулою + самому Бенефіціару закрити пропущені заняття, щоб міст не нахилився</button>
+          <button class="choice-btn" onclick="d2Answer('0', this)">Взагалі не платити за 2-й сезон, доки директор не вибачиться</button>
+        </div>
+        <div id="d2Fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ Д3 -->
+    <section id="d3" class="panel">
+      <div class="card warm">
+        <span class="pill">Справа Д3 · «Дуель у 4 раундах біля майстерні»</span>
+        <h2>Витримай тиск таймера й здуй блеф чотирма запитаннями</h2>
+        <div class="pressure-wrap">
+          <div style="flex:1; min-width:220px;">
+            <strong>📣 Незнайомець у сірому плащі (Раунд <span id="d3R">1</span> / 4):</strong>
+            <p id="d3Quote" style="margin:6px 0 0;"></p>
+          </div>
+          <div style="min-width:185px; flex:0 1 220px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem;"><span>Тиск опонента</span><strong id="d3Pct">100%</strong></div>
+            <div class="pressure-bar"><div id="d3Bar" class="pressure-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div id="d3Choices" class="choice-grid"></div>
+        <div id="d3Fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ Д4 -->
+    <section id="d4" class="panel">
+      <div class="card warm">
+        <span class="pill bronze">Справа Д4 · «Конверт із двома датами й Кнопка перемотки»</span>
+        <h2>1. Оглянь конверт (не викидай у смітник!)</h2>
+        <div class="envelope-card">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+            <div>
+              <strong>Усередині аркуша:</strong> «ШВИДКИЙ НАКАЗ № 18 · Дата друку: <strong>2 березня</strong> · Вимога: 180 горішків (штраф за “пункт 99”). 15 днів із дня отримання на скасування».
+            </div>
+            <span class="stamp-badge" onclick="d4ClickStamp()">📮 ШТЕМПЕЛЬ ПОШТИ: 14 БЕРЕЗНЯ (натисни!)</span>
+          </div>
+        </div>
+        <div id="d4Fb1" class="feedback"></div>
+
+        <h3>2. Обери хід для зупинки «Швидкої каси-автомата»:</h3>
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="d4Move('drawer', this)">Сховати конверт у шухляду — ми ж нічого не підписували</button>
+          <button class="choice-btn" onclick="d4Move('half', this)">Заплатити половину «зі страху», щоб відчепилися</button>
+          <button class="choice-btn" onclick="d4Move('dispute', this)">Зберегти конверт із 14 березня й подати коротку заяву про скасування із фіксацією «спору про право» (п. 8 ч. 1 ст. 165, ст. 170 ЦПК)</button>
+        </div>
+        <div id="d4Fb2" class="feedback"></div>
+
+        <div id="d4Bonus" class="card mint" style="display:none; margin-top:14px;">
+          <span class="pill">⚡ Зміна течії! Бонус-раунд (ст. 444 ЦПК)</span>
+          <h3>А якщо «Швидка каса» уже встигла списати 180 горішків до скасування?</h3>
+          <p>Наказ скасували, але гроші вже встигли списати з рахунку. Яка кнопка повертає їх назад?</p>
+          <div class="choice-grid">
+            <button class="choice-btn" onclick="d4Rewind(false, this)">Усе пропало — списані кошти вже не повернути</button>
+            <button class="choice-btn" onclick="d4Rewind(true, this)">⏪ «Кнопка перемотки назад» — заява про поворот виконання рішення (ст. 444 ЦПК, строк — 1 рік)</button>
+          </div>
+          <div id="d4Fb3" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ Д5 -->
+    <section id="d5" class="panel">
+      <div class="card warm">
+        <span class="pill">Справа Д5 · «Провал Плану А: Двоє дверей і Сито доказів»</span>
+        <h2>1. Лис проігнорував твій лист і хоче суд «Тільки на паперах»</h2>
+        <p>У тебе є відео цілої пломби на коробці, скриншот обіцянки Лиса «на пошті не перевіряти» й сама зламана деталь із воском. Які двері суду ти обираєш?</p>
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="d5Door('paper', this)">🚪 Вузькі двері «Тільки на паперах» — швидше без свідків і експерта</button>
+          <button class="choice-btn" onclick="d5Door('hall', this)">🏛️ «Велика Зала» (загальний розгляд із викликом сторін, оглядом речі та незалежною експертизою)</button>
+        </div>
+        <div id="d5Fb1" class="feedback"></div>
+
+        <h3 style="margin-top:16px;">2. Пропусти 4 папери через «Сито доказів» Мудрого Лева</h3>
+        <p>Натискай на кожен документ, щоб вирішити: лишити на Терезах чи відсіяти (перевірено: <strong id="d5Cnt">0</strong> / 4):</p>
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="d5Sieve(this, false, 'Відсіяно! Не стосується предмета спору (ст. 77 ЦПК). За ст. 197 ЦПК на підготовчому засіданні ставимо чітку рамку важливих обставин.')">📄 Стаття з газети про погоду минулої осені</button>
+          <button class="choice-btn" onclick="d5Sieve(this, false, 'Відсіяно! Ксерокопія без оригіналу не доказ, якщо ти письмово заявив сумнів і попросив показати оригінал (ч. 6 ст. 95 ЦПК).')">📄 Чорно-біла ксерокопія «пункту 99» без підпису й оригіналу</button>
+          <button class="choice-btn" onclick="d5Sieve(this, true, 'Прийнято! Скриншот письмової обіцянки Лиса вмикає естопель — заборону “перевзуватися в повітрі” (ст. 3 ЦКУ, ст. 100 ЦПК).')">💬 Скриншот повідомлення Лиса: «На пошті не перевіряти!»</button>
+          <button class="choice-btn" onclick="d5Sieve(this, true, 'Прийнято! Безперервне відео цілої пломби й висновок експерта доводять прихований дефект до передачі (ст. 679 ЦКУ). І пам’ятай: якщо раптом зміниться суддя — розгляд іде спочатку (ч. 12 ст. 33 ЦПК), тому тримай усі заяви письмово!')">🎥 Відео цілої пломби + висновок експерта</button>
+        </div>
+        <div id="d5Fb2" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ Д6 -->
+    <section id="d6" class="panel">
+      <div class="card warm">
+        <span class="pill bronze">Справа Д6 · «Дві бурі перед велотурніром»</span>
+        <h2>Відрізни справжній форс-мажор від жадібності — і не роздувай збитки</h2>
+        <p>Перед шкільним турніром сталося три події. Класифікуй кожну точно (розв’язано: <strong id="d6Cnt">0</strong> / 3):</p>
+        <div class="doc-paper">
+          <strong>Подія 1:</strong> Крамниця підняла ціну на медалі на 40%, бо «подорожчав метал і постачальник підвів», і пише слово «ФОРС-МАЖОР!».<br>
+          <div class="choice-grid" style="margin-bottom:12px;">
+            <button class="choice-btn" onclick="d6Check(1, false, this)">Це справжній форс-мажор</button>
+            <button class="choice-btn" onclick="d6Check(1, true, this)">Комерційний ризик! Робимо замінну покупку з чеком і вимагаємо аванс + різницю</button>
+          </div>
+          <strong>Подія 2:</strong> Нічний буревій повалив дерево на єдиний міст; перевізник одразу надіслав фото й привіз намети на годину пізніше, 2 з 10 наметів із подряпинами.<br>
+          <div class="choice-grid" style="margin-bottom:12px;">
+            <button class="choice-btn" onclick="d6Check(2, true, this)">Реальна стихія: без штрафу за годину затримки + чесне пропорційне зниження ціни за 2 намети в Мировій угоді</button>
+            <button class="choice-btn" onclick="d6Check(2, false, this)">Скасувати весь турнір і подати в суд на 1000 горішків</button>
+          </div>
+          <strong>Подія 3:</strong> Що має стояти в добрій Мировій угоді, щоб вона тримала як камінь?<br>
+          <div class="choice-grid">
+            <button class="choice-btn" onclick="d6Check(3, false, this)">Усна обіцянка «якось потім розрахуємося»</button>
+            <button class="choice-btn" onclick="d6Check(3, true, this)">Тверда сума цифрами й прописом, точна дата виплати та рядок про закриття претензій після оплати</button>
+          </div>
+        </div>
+        <div id="d6Fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ Д7 -->
+    <section id="d7" class="panel">
+      <div class="card warm">
+        <span class="pill">Справа Д7 · «Синій олівець, До-віра і твоє власне правило»</span>
+        <h2>1. Візьми «Синій олівець» і викресли 2 хижі рядки, зберігши чесну угоду</h2>
+        <p>Натисни на несправедливі пункти, щоб «синій олівець» викреслив саме їх, не руйнуючи здорову угоду (викреслено: <strong id="d7Cnt">0</strong> / 2):</p>
+        <div class="doc-paper">
+          <strong>УГОДА ПРО СТВОРЕННЯ ЗНАЧКІВ ДЛЯ ФЕСТИВАЛЮ</strong><br>
+          1. Майстриня виготовляє 20 значків до п’ятниці за 40 (сорок) золотих горішків.<br>
+          2. <span class="strike-span" data-s="1" onclick="d7Strike(this, 'Викреслено Синім олівцем (ст. 217 ЦКУ, ст. 18 ЗУ № 1023-XII)! Забрати всю готову роботу задарма через 3 години затримки — грубе зловживання правом (ст. 13 ЦКУ).')">За запізнення хоча б на одну годину замовник забирає всі готові значки безкоштовно як штраф 100%</span>.<br>
+          3. При дрібній поломці інструменту майстриня попереджає одразу, і сторони погоджують додатковий ранок або оплату за готову частину.<br>
+          4. <span class="strike-span" data-s="2" onclick="d7Strike(this, 'Викреслено Синім олівцем! Відмова від права на захист у суді — нікчемна й суперечить самій суті чесного арбітра.')">Майстриня назавжди відмовляється від права звертатися до арбітра чи суду</span>.
+        </div>
+        <div id="d7Fb1" class="feedback"></div>
+
+        <h3>2. Скелет спільний — наповнення твоє (Мій запис Вартового)</h3>
+        <p>Сформулюй <strong>одне власне правило</strong>, яке ти береш із собою у реальне життя (зберігається лише у твоєму браузері):</p>
+        <div class="field">
+          <label for="guardianRule">Моє головне правило Вартового:</label>
+          <input id="guardianRule" placeholder="Напр.: Не підписую під таймером — спочатку три вдихи й денне світло" />
+        </div>
+        <button class="btn bronze" onclick="saveGuardianRule()">🛡️ Зафіксувати мій Щит Вартового</button>
+        <div id="d7Fb2" class="feedback"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Ліга 2 (10–13 років) · © ДАРІКСАНВІКІ, 2026</strong><br>
+    Видання й портал мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Прогрес зберігається лише локально у вашому браузері.
+  </footer>
+
+  <script>
+    const defaultBal = { calm: 70, money: 70, time: 70, hands: 80 };
+    let bal = Object.assign({}, defaultBal);
+    let doneSet = new Set();
+    try {
+      const sb = JSON.parse(localStorage.getItem("zs_tom2_bal") || "null");
+      if (sb && typeof sb.calm === "number") bal = sb;
+      const sd = JSON.parse(localStorage.getItem("zs_l2_done") || "[]");
+      if (Array.isArray(sd)) doneSet = new Set(sd);
+    } catch (e) {}
+
+    function clamp(n) { return Math.max(10, Math.min(100, Math.round(n))); }
+    function updateBalance(dc, dm, dt, dh) {
+      bal.calm = clamp(bal.calm + (dc || 0));
+      bal.money = clamp(bal.money + (dm || 0));
+      bal.time = clamp(bal.time + (dt || 0));
+      bal.hands = clamp(bal.hands + (dh || 0));
+      try { localStorage.setItem("zs_tom2_bal", JSON.stringify(bal)); } catch (e) {}
+      renderBalance();
+    }
+    function renderMeter(vId, bId, val) {
+      document.getElementById(vId).textContent = val + "%";
+      const el = document.getElementById(bId);
+      el.style.width = val + "%";
+      el.className = "meter-fill" + (val <= 35 ? " low" : val >= 80 ? " high" : "");
+    }
+    function renderBalance() {
+      renderMeter("mCalmVal", "mCalmBar", bal.calm);
+      renderMeter("mMoneyVal", "mMoneyBar", bal.money);
+      renderMeter("mTimeVal", "mTimeBar", bal.time);
+      renderMeter("mHandsVal", "mHandsBar", bal.hands);
+    }
+    function markDone(code) {
+      doneSet.add(code);
+      try { localStorage.setItem("zs_l2_done", JSON.stringify(Array.from(doneSet))); } catch (e) {}
+      renderDone();
+    }
+    function renderDone() {
+      document.getElementById("doneCount").textContent = doneSet.size;
+      ["d1","d2","d3","d4","d5","d6","d7"].forEach(c => {
+        const b = document.getElementById("tabBtn_" + c);
+        if (b) b.classList.toggle("done", doneSet.has(c));
+      });
+    }
+    function resetProgress() {
+      bal = Object.assign({}, defaultBal);
+      doneSet.clear();
+      try { localStorage.removeItem("zs_tom2_bal"); localStorage.removeItem("zs_l2_done"); } catch (e) {}
+      renderBalance(); renderDone();
+      location.reload();
+    }
+    function openCase(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".case-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function showFb(id, cls, html) {
+      const el = document.getElementById(id);
+      el.className = "feedback show " + cls;
+      el.innerHTML = html;
+    }
+
+    // Д1
+    const d1Found = new Set();
+    function d1Trap(el, msg) {
+      const k = el.getAttribute("data-k");
+      if (!d1Found.has(k)) {
+        d1Found.add(k); el.classList.add("found");
+        document.getElementById("d1Cnt").textContent = d1Found.size;
+        updateBalance(2, 4, 2, 2);
+      }
+      showFb("d1Fb1", "ok", "<strong>Знайдено:</strong> " + msg + (d1Found.size === 3 ? "<br><strong>✅ Усі 3 пастки на світлі!</strong> Обери хід нижче." : ""));
+    }
+    function d1Move(m, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("good","bad"));
+      if (m === "counter") {
+        btn.classList.add("good"); updateBalance(6, 8, 4, 4); markDone("d1");
+        showFb("d1Fb2", "ok", "<strong>Ключ Д1 здобуто!</strong> Ти перехопив ініціативу й зробив свою чесну зустрічну пропозицію при денному світлі.");
+      } else if (m === "blind") {
+        btn.classList.add("bad"); updateBalance(-6, -12, -4, 0);
+        showFb("d1Fb2", "err", "Поспіх коштував би зайвих доплат за «пунктом 99». Спробуй спокійний План А!");
+      } else {
+        btn.classList.add("bad"); updateBalance(-8, 0, -6, -4);
+        showFb("d1Fb2", "err", "Крик і порваний бланк не вирішують угоду — факти й зустрічна умова сильніші за шум.");
+      }
+    }
+
+    // Д2
+    function d2ShowPage(p) {
+      const box = document.getElementById("d2PageBox");
+      if (p === 1) box.innerHTML = "<strong>Сторінка 1:</strong> «Базова вартість навчання — 400 (чотириста) золотих горішків за 4 сезони, по 100 горішків за сезон».";
+      else if (p === 9) box.innerHTML = "<strong>Сторінка 9 (дрібним шрифтом):</strong> «Вартість наступного сезону коригується не частіше разу на рік і не вище офіційного індексу інфляції. Якщо учень-бенефіціар без поважних причин пропускає понад 4 практичні заняття, угоду може бути розірвано».";
+      else box.innerHTML = "<strong>📰 Офіційний «Лісовий Вісник»:</strong> «Офіційний індекс інфляції за минулий рік склав рівно <strong>8%</strong> (а не 30%)».";
+    }
+    function d2Answer(ans, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("good","bad"));
+      if (ans === "108") {
+        btn.classList.add("good"); updateBalance(6, 10, 4, 5); markDone("d2");
+        showFb("d2Fb", "ok", "<strong>Ключ Д2 здобуто!</strong> Ти перевірив формулу ззовні (100 + 8% = 108, а не 130 зі стелі — як ч. 7 ст. 73 ЗУ «Про вищу освіту») і згадав про третю опору мосту — чесні обов’язки Бенефіціара!");
+      } else if (ans === "130") {
+        btn.classList.add("bad"); updateBalance(-4, -12, 0, 0);
+        showFb("d2Fb", "err", "Перевір «Лісовий Вісник» вище: офіційний індекс — 8%, а зайві 22 горішки дописали «зі стелі»!");
+      } else {
+        btn.classList.add("bad"); updateBalance(-6, -4, -6, -4);
+        showFb("d2Fb", "err", "Мовчазна відмова платити без письмового запиту розрахунку дає закладу привід розірвати угоду. Сплачують безспірну частину й запитують офіційну формулу.");
+      }
+    }
+
+    // Д3
+    const d3Steps = [
+      { q: "«Негайно впустіть мене в майстерню! У вас 3 хвилини підписати акт про перевитрату води або відрізаємо трубу біля стіни!»",
+        opts: [
+          { t: "«Спочатку три вдихи. Хто ви за роллю: постачальник ресурсу чи оператор мережі? Покажіть посвідчення»", ok: true, fb: "Раунд 1 за тобою! Постачальник і оператор — різні ролі." },
+          { t: "«Добре, заходьте, тільки не відрізайте!»", ok: false, fb: "Не впускай незнайомців без перевірки ролі й документів!" }
+        ]},
+      { q: "«Яка різниця! Уся вода наша — значить, і труба всередині вашої майстерні теж наша!»",
+        opts: [
+          { t: "«Де проходить межа балансової належності? За планом ваша мережа закінчується до лічильника за парканом!»", ok: true, fb: "Раунд 2 за тобою! Межа на паркані зупиняє гайковий ключ." },
+          { t: "«А може, справді ваша труба...»", ok: false, fb: "Пам’ятай про межу балансової належності: внутрішня труба після лічильника — твоя зона." }
+        ]},
+      { q: "«У нас електронна база, навіщо вам папірці?! Підписуй зараз, бо таймер спливає!»",
+        opts: [
+          { t: "«Покажіть письмовий наряд із сьогоднішньою датою та підписом керівника. Я вмикаю відкриту відеофіксацію на своїй території»", ok: true, fb: "Раунд 3 за тобою! Без наряду ніхто не має права втручатися у приватну власність." },
+          { t: "«Гаразд, підпишу, тільки приберіть ключ»", ok: false, fb: "Угода під тиском і погрозою не має вільної волі (ст. 231 ЦКУ), але краще взагалі не брати ручку під таймером!" }
+        ]},
+      { q: "«Гаразд... наряду немає. Але ви пошкодуєте!»",
+        opts: [
+          { t: "«Залиште будь-яку вимогу письмово з датою й печаткою — прочитаємо спокійно при денному світлі»", ok: true, fb: "🏆 Ключ Д3 здобуто! Тиск опонента впав до 0% — чотири спокійні запитання сильніші за крик." },
+          { t: "«Навздогін накричати на нього на всю вулицю»", ok: false, fb: "Зберігай гідність і спокій до останньої секунди!" }
+        ]}
+    ];
+    let d3Idx = 0, d3P = 100;
+    function renderD3() {
+      const s = d3Steps[d3Idx];
+      document.getElementById("d3R").textContent = d3Idx + 1;
+      document.getElementById("d3Quote").textContent = s.q;
+      document.getElementById("d3Pct").textContent = d3P + "%";
+      document.getElementById("d3Bar").style.width = d3P + "%";
+      document.getElementById("d3Choices").innerHTML = s.opts.map((o,i) => `<button class="choice-btn" onclick="pickD3(${i})">${o.t}</button>`).join("");
+    }
+    function pickD3(i) {
+      const o = d3Steps[d3Idx].opts[i];
+      if (o.ok) {
+        updateBalance(4, 3, 2, 3);
+        d3P = Math.max(0, d3P - 25);
+        if (d3Idx < d3Steps.length - 1) {
+          d3Idx++; renderD3(); showFb("d3Fb", "ok", o.fb);
+        } else {
+          document.getElementById("d3Pct").textContent = "0%";
+          document.getElementById("d3Bar").style.width = "0%";
+          document.getElementById("d3Choices").innerHTML = `<button class="btn sm outline" onclick="d3Idx=0;d3P=100;renderD3();">Повторити дуель</button>`;
+          markDone("d3"); showFb("d3Fb", "ok", o.fb);
+        }
+      } else {
+        updateBalance(-5, -4, -2, 0);
+        showFb("d3Fb", "err", o.fb);
+      }
+    }
+
+    // Д4
+    function d4ClickStamp() {
+      updateBalance(4, 0, 5, 0);
+      showFb("d4Fb1", "ok", "<strong>Влучно!</strong> 15 днів рахуються саме від <strong>14 березня</strong> (реального вручення на штемпелі), а не від 2 березня! Конверт — твій доказ строку.");
+    }
+    function d4Move(m, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("good","bad"));
+      if (m === "dispute") {
+        btn.classList.add("good"); updateBalance(6, 8, 5, 4);
+        showFb("d4Fb2", "ok", "<strong>Стоп-кран спрацював!</strong> Заява про «спір про право» миттєво закриває «Швидку касу» (ст. 170–171 ЦПК). А тепер дивись нижче — течія змінилася!");
+        document.getElementById("d4Bonus").style.display = "block";
+      } else {
+        btn.classList.add("bad"); updateBalance(-6, -12, -6, 0);
+        showFb("d4Fb2", "err", m === "drawer" ? "Пісок у годиннику сиплеться навіть під мискою: за 15+5 днів наказ стане виконавчим документом!" : "Часткову оплату «зі страху» можуть подати як визнання всього чужого боргу!");
+      }
+    }
+    function d4Rewind(ok, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("good","bad"));
+      if (ok) {
+        btn.classList.add("good"); updateBalance(6, 10, 4, 4); markDone("d4");
+        showFb("d4Fb3", "ok", "<strong>Ключ Д4 здобуто!</strong> Навіть після помилкового списання закон дає «Кнопку перемотки назад» — поворот виконання (ст. 444 ЦПК, 1 рік).");
+      } else {
+        btn.classList.add("bad"); updateBalance(-4, -8, 0, 0);
+        showFb("d4Fb3", "err", "Не здавайся! У ЦПК України є спеціальна ст. 444 — поворот виконання скасованого рішення.");
+      }
+    }
+
+    // Д5
+    let d5DoorOk = false, d5Cnt = 0;
+    function d5Door(d, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("good","bad"));
+      if (d === "hall") {
+        btn.classList.add("good"); d5DoorOk = true; updateBalance(5, 6, 3, 3);
+        showFb("d5Fb1", "ok", "<strong>Правильні двері!</strong> У Великій Залі суддя огляне саму деталь із воском, подивиться відео й призначить незалежну експертизу (ст. 19, 277 ЦПК).");
+        if (d5Cnt >= 4) markDone("d5");
+      } else {
+        btn.classList.add("bad"); updateBalance(-4, -6, 0, 0);
+        showFb("d5Fb1", "err", "«Тільки на паперах» грає на руку Лису — без огляду деталі й експерта складно показати старий віск усередині.");
+      }
+    }
+    function d5Sieve(btn, isValid, msg) {
+      if (btn.disabled) return;
+      btn.disabled = true; d5Cnt++;
+      document.getElementById("d5Cnt").textContent = d5Cnt;
+      btn.classList.add(isValid ? "good" : "bad");
+      updateBalance(2, 3, 2, 2);
+      showFb("d5Fb2", isValid ? "ok" : "warn", (isValid ? "<strong>На Терези:</strong> " : "<strong>Крізь Сито:</strong> ") + msg + (d5Cnt === 4 && d5DoorOk ? "<br><strong>🏆 Ключ Д5 здобуто!</strong>" : ""));
+      if (d5Cnt >= 4 && d5DoorOk) markDone("d5");
+    }
+
+    // Д6
+    const d6Ok = new Set();
+    function d6Check(n, isRight, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("good","bad"));
+      if (isRight) {
+        btn.classList.add("good");
+        if (!d6Ok.has(n)) { d6Ok.add(n); document.getElementById("d6Cnt").textContent = d6Ok.size; updateBalance(4, 5, 4, 4); }
+        showFb("d6Fb", "ok", "<strong>Точно!</strong> " + (d6Ok.size === 3 ? "🏆 <strong>Ключ Д6 здобуто!</strong> Ти відрізняєш стихію від жадібності, не роздуваєш збитки й умієш фіксувати тверду Мирову угоду." : "Продовжуй розбір наступної події!"));
+        if (d6Ok.size === 3) markDone("d6");
+      } else {
+        btn.classList.add("bad"); updateBalance(-4, -5, -3, -2);
+        showFb("d6Fb", "err", "Подумай ще: подорожчання — комерційний ризик; скасування всього турніру роздуває збитки; усна мирова розвіюється в суперечці.");
+      }
+    }
+
+    // Д7
+    const d7Struck = new Set();
+    function d7Strike(el, msg) {
+      const s = el.getAttribute("data-s");
+      if (!d7Struck.has(s)) {
+        d7Struck.add(s); el.classList.add("struck");
+        document.getElementById("d7Cnt").textContent = d7Struck.size;
+        updateBalance(4, 4, 2, 8);
+      }
+      showFb("d7Fb1", "ok", msg + (d7Struck.size === 2 ? "<br><strong>✏️ Обидва хижі пункти викреслено!</strong> Здорова основа угоди працює далі." : ""));
+    }
+    function saveGuardianRule() {
+      const val = document.getElementById("guardianRule").value.trim();
+      if (val.length < 6) {
+        showFb("d7Fb2", "warn", "Напиши хоча б одне коротке речення своїми словами — скелет спільний, а наповнення належить саме тобі!");
+        return;
+      }
+      try { localStorage.setItem("zs_l2_rule", val); } catch (e) {}
+      markDone("d7");
+      updateBalance(6, 4, 4, 10);
+      showFb("d7Fb2", "ok", `<strong>🛡️ Ключ Д7 здобуто! Твоє правило зафіксовано локально:</strong> «${val}».<br>Мої кордони закінчуються там, де починаються кордони іншого. Справжня до-віра починається з чистих рук!`);
+    }
+
+    // INIT
+    renderBalance(); renderDone(); renderD3();
+    try {
+      const savedRule = localStorage.getItem("zs_l2_rule");
+      if (savedRule) document.getElementById("guardianRule").value = savedRule;
+    } catch (e) {}
+  </script>
+</body>
+</html>
